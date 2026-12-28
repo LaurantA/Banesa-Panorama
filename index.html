@@ -4,7 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Banesa Panorama</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(1.25rem, 5vw, 4rem); font: 1.0625rem/1.5 system-ui, sans-serif; color: #1f2a2e; background: #f4f2ed; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 8vw, 4.5rem); line-height: 1.05; }
+    .grid { display: grid; gap: 1rem; margin: 2rem 0; }
+    .grid div { padding: 1.5rem; background: #fff; border: 1px solid #d5d0c5; }
+    button { font: inherit; padding: .8rem 1.4rem; border: 0; color: #fff; background: #24505c; cursor: pointer; }
+    @media (min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  </style>
 </head>
 <body>
+  <h1>Banesa Panorama</h1>
+  <p>Faqja funksionon. Versioni provues 1.</p>
+  <div class="grid">
+    <div>Blloku 1</div>
+    <div>Blloku 2</div>
+    <div>Blloku 3</div>
+  </div>
+  <p>Gjerësia e ekranit: <strong id="w">–</strong></p>
+  <button id="b" type="button">Kliko këtu: 0</button>
+  <script>
+    const w = document.getElementById('w'), b = document.getElementById('b');
+    const show = () => { w.textContent = window.innerWidth + ' px'; };
+    let n = 0;
+    show();
+    addEventListener('resize', show);
+    b.addEventListener('click', () => { b.textContent = 'Kliko këtu: ' + (++n); });
+  </script>
 </body>
 </html>
